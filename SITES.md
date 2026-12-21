@@ -17,4 +17,4 @@ If attaching the HTML alone, ask Sites to put the file at `dist/index.html`. A r
 
 Each browser origin keeps its own local saves. Moving from a local copy to a new Site starts a separate profile. When storage is denied, progress lasts for that tab. An embedded preview can restrict mouse capture, audio, fullscreen, graphics, gamepad access or persistent storage. The local iframe test cannot establish the final host's permissions.
 
-The Sites archive intentionally excludes the movie, source code project, development dependencies and earlier edition. No live Site is referenced by the archive.
+The Sites archive intentionally excludes the movie, source code project, development dependencies and earlier edition. The archive runs independently of the public game.

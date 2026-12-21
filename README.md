@@ -1,6 +1,6 @@
 # Saltline 2.0
 
-[**Download Saltline.html**](https://github.com/G-aUr-aV/Saltline/raw/refs/heads/main/release/Saltline.html) · [Controls](#controls) · [Build and test](#deployment-and-rebuilding)
+[**Play Saltline**](https://saltline.gaurav-upret-8632.chatgpt.site) · [Offline copy](release/Saltline.html) · [Controls](#controls) · [Build and test](#deployment-and-rebuilding)
 
 **Nineteen people are calling from a rig evacuated last winter. Captain Ward orders you to silence the signal. The voice on the radio knows your name.**
 
@@ -10,7 +10,9 @@ Play Mina Rao, a coastal rescuer aboard Rescue Seven. Eight missions take you fr
 
 ## Play
 
-Save the HTML file and open it in a modern browser. If you cloned the repository, open **`release/Saltline.html`**. No installation, network connection or API key is needed to play. If you have the previous edition open, reload the page. You can hear the distress call on the title screen.
+Open the [public game](https://saltline.gaurav-upret-8632.chatgpt.site) in a modern browser.
+
+**Offline** — On GitHub, open [Saltline.html](release/Saltline.html) and choose **Download raw file**. Open the saved HTML in your browser. A clone already contains **`release/Saltline.html`**. Offline play needs no installation, network or API key. If you have the previous edition open, reload the page. You can hear the distress call on the title screen.
 
 **First run** — Choose **Tutorial**. Briggs will walk you through moving, looking, aiming, hitting both plates, reloading and switching on the radio. There is no time limit or incoming fire. Choose **Campaign on Rookie → Deploy** when you finish. The tutorial can be replayed without replacing a campaign save.
 
@@ -63,7 +65,7 @@ Progress lives under `saltline.2` in the browser. On first launch, the game copi
 
 ## Deployment and rebuilding
 
-After building, attach **`release/Saltline - Sites.zip`** and use the [handoff in SITES.md](SITES.md). The archive contains a single playable page at `dist/index.html` plus that guide. The standalone HTML and the HTML in the archive are byte-for-byte identical. The optional preview is a staged, frame-stepped edit of the game. It is separate from the playable download.
+To host your own copy on ChatGPT Sites, build the project, then attach **`release/Saltline - Sites.zip`** and use the [handoff in SITES.md](SITES.md). The archive contains a single playable page at `dist/index.html` plus that guide. The standalone HTML and the HTML in the archive are byte-for-byte identical. The optional preview is a staged, frame-stepped edit of the game. It is separate from the playable download.
 
 Use Node.js 24, npm and Python 3. From the root of a fresh clone or an extracted **`Saltline - Source.zip`**, run the following commands.
 
