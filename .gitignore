@@ -1,0 +1,23 @@
+# Separate ChatGPT Sites checkout and local dependencies
+/sites/
+/node_modules/
+/dist/
+/rushes/
+__pycache__/
+*.pyc
+.env
+.env.*
+*.log
+.DS_Store
+
+# Keep one ready-to-play file. Archives, video and Classic are local outputs.
+/release/*
+!/release/Saltline.html
+
+# Browser tests write screenshots here.
+/design/*
+!/design/directions.html
+!/design/directions.png
+!/design/operations.html
+!/design/operations.jpg
+!/design/whitewater.jpg

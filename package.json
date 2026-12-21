@@ -1,0 +1,26 @@
+{
+  "name": "saltline",
+  "private": true,
+  "version": "2.0.0",
+  "description": "Single-file first-person coastal rescue campaign",
+  "scripts": {
+    "build": "node tools/build.cjs",
+    "package": "npm run build && npm test && python3 tools/package.py",
+    "renderer": "sh tools/compile.sh",
+    "test": "node tools/assets.cjs && node tools/simulate.cjs",
+    "test:browser": "node tools/check.cjs && node tools/chapters.cjs && node tools/recovery.cjs && node tools/embed.cjs && node tools/hatch.cjs && node tools/locker.cjs && node tools/training.cjs && node tools/debrief.cjs",
+    "test:saves": "node tools/persistence.cjs",
+    "test:modes": "node tools/modes.cjs",
+    "test:distribution": "node tools/distribution.cjs",
+    "test:graphics": "node tools/graphics.cjs",
+    "test:compat": "node tools/compat.cjs",
+    "test:performance": "node tools/profile.cjs",
+    "test:campaign": "node tools/playtest.cjs"
+  },
+  "devDependencies": {
+    "binaryen": "132.0.0",
+    "esbuild": "0.28.2",
+    "playwright-core": "1.66.1",
+    "three": "0.187.0"
+  }
+}
