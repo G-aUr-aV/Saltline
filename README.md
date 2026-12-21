@@ -10,6 +10,7 @@
 
 # Saltline 2.0
 [![CI](https://github.com/G-aUr-aV/Saltline/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/G-aUr-aV/Saltline/actions/workflows/ci.yml)
+[![Ask DeepWiki](https://img.shields.io/badge/Ask-DeepWiki-4B32C3)](https://deepwiki.com/G-aUr-aV/Saltline)
 
 **Nineteen people are calling from a rig evacuated last winter. Captain Ward orders you to silence the signal. Then you recognize your sister’s voice.**
 
