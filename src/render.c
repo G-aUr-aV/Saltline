@@ -78,7 +78,7 @@ void start(int w, int h, float x, float y, float z, float s, float c, float s2, 
     fogG = room == 1 ? 64 : 175;
     fogB = room == 1 ? 77 : 180;
     density = room == 2 ? .0016f : room ? .013f : .009f;
-    __builtin_memset(depth, 0, w * h * 4);
+    __builtin_memset(depth, 0, sizeof(depth[0]) * w * h);
     for (int i = 0; i < w; i++) {
         float k = (i - cx) / f;
         skew[i] = 1.f / __builtin_sqrtf(1.f + k * k);
@@ -112,8 +112,8 @@ API(studio) void studio(int w, int h, float focal) {
     cx = W * .5f;
     cy = H * .5f;
     inside = 0;
-    __builtin_memset(depth, 0, W * H * 4);
-    __builtin_memset(pixels, 0, W * H * 4);
+    __builtin_memset(depth, 0, sizeof(depth[0]) * W * H);
+    __builtin_memset(pixels, 0, sizeof(pixels[0]) * W * H);
     viewmodel(focal);
 }
 static inline V lerp(V a, V b, float t) {
