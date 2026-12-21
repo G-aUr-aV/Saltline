@@ -9,6 +9,7 @@
 </p>
 
 # Saltline 2.0
+[![CI](https://github.com/G-aUr-aV/Saltline/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/G-aUr-aV/Saltline/actions/workflows/ci.yml)
 
 **Nineteen people are calling from a rig evacuated last winter. Captain Ward orders you to silence the signal. Then you recognize your sister’s voice.**
 
