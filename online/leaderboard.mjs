@@ -1,4 +1,4 @@
-// Saltline's only online feature. No campaign data, free text or account IDs.
+// Saltline's only online feature. No campaign data or account IDs.
 const names = ['Kite', 'Marlin', 'Pilot', 'Finch', 'Osprey', 'Sable', 'Tern', 'Coral',
   'Heron', 'Pike', 'Manta', 'Reef', 'Rook', 'Otter', 'Gull', 'Orca']
 
@@ -44,8 +44,8 @@ async function serve(request, db) {
   if (!['hold', 'arena', 'range'].includes(mode) ||
       !(mode === 'range' ? level === '-1' : /^[0-3]$/.test(level)))
     return reply({ error: 'board' }, 400)
-  if (!['GET', 'POST', 'DELETE'].includes(method))
-    return reply({ error: 'method' }, 405, { Allow: 'GET, POST, DELETE' })
+  if (!['GET', 'POST', 'PATCH', 'DELETE'].includes(method))
+    return reply({ error: 'method' }, 405, { Allow: 'GET, POST, PATCH, DELETE' })
   const stored = /(?:^|;\s*)saltlinePlayer=([0-9a-f-]{36})(?:;|$)/.exec(headers.get('Cookie') || '')?.[1]
   const difficulty = Number(level)
   const token = stored || crypto.randomUUID()
@@ -63,6 +63,17 @@ async function serve(request, db) {
           !/^\d{1,3}$/.test(headers.get('Content-Length')))
         return reply({ error: 'format' }, 400)
       const run = await request.json().catch(() => null)
+      if (method === 'PATCH') {
+        if (typeof run?.name !== 'string' || (run.name && !/^[a-zA-Z0-9][a-zA-Z0-9_-]{2,13}$/.test(run.name)))
+          return reply({ error: 'name' }, 422)
+        if (run.name) {
+          await db.prepare('INSERT INTO profiles (owner,name) VALUES (?,?) ON CONFLICT(owner) DO UPDATE SET name=excluded.name')
+            .bind(owner, run.name).run()
+        } else {
+          await db.prepare('DELETE FROM profiles WHERE owner = ?').bind(owner).run()
+        }
+        return reply({ name: run.name || callsign(owner) })
+      }
       if (!run || !validRun(mode, difficulty, run))
         return reply({ error: 'score' }, 422)
       queries.push(db.prepare(upsert).bind(mode, difficulty, owner, run.score,
@@ -71,9 +82,10 @@ async function serve(request, db) {
   }
   // A batch is atomic. Equally good results share a rank, earliest shown first.
   queries.push(
-    db.prepare(`SELECT owner, score, tie FROM scores WHERE ${partition}
+    db.prepare('SELECT name FROM profiles WHERE owner = ?').bind(owner),
+    db.prepare(`SELECT owner, score, tie, (SELECT name FROM profiles WHERE owner = scores.owner) AS alias FROM scores WHERE ${partition}
       ORDER BY score DESC, tie DESC, achieved, owner LIMIT 10`).bind(mode, difficulty),
-    db.prepare(`SELECT owner, score, tie, 1 + (
+    db.prepare(`SELECT owner, score, tie, (SELECT name FROM profiles WHERE owner = me.owner) AS alias, 1 + (
         SELECT count(*) FROM scores WHERE mode = me.mode AND difficulty = me.difficulty
         AND (score, tie) > (me.score, me.tie)
       ) AS rank FROM scores me WHERE ${partition} AND owner = ?`).bind(mode, difficulty, owner),
@@ -81,7 +93,7 @@ async function serve(request, db) {
   const result = await db.batch(queries)
   const [top, personal] = result.slice(-2).map((q) => q.results)
   const entry = (row, rank) => ({
-    rank, name: callsign(row.owner), mine: row.owner === owner,
+    rank, name: row.alias || callsign(row.owner), mine: row.owner === owner,
     score: row.score, detail: Math.abs(row.tie),
   })
   let rank = 0
@@ -91,7 +103,7 @@ async function serve(request, db) {
   })
   if (personal.length && !rows.some((r) => r.mine)) rows.push(entry(personal[0], personal[0].rank))
   return reply({
-    name: callsign(owner), rows, changed: method !== 'GET' && result[0].meta.changes > 0,
+    name: result.at(-3).results[0]?.name || callsign(owner), rows, changed: method !== 'GET' && result[0].meta.changes > 0,
   }, 200, stored ? {} : {
     'Set-Cookie': 'saltlinePlayer=' + token +
       '; Path=/api/leaderboard; HttpOnly; SameSite=Strict; Max-Age=31536000' +

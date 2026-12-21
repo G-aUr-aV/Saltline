@@ -68,7 +68,9 @@ export function poll(mode, dt, ui) {
     }
   }
   if (rising[1] || (rising[9] && mode === 'pause')) {
-    ui.back()
+    const setup = document.querySelector('.rankSetup[open]')
+    if (setup) setup.close()
+    else ui.back()
     return
   }
   if (!neutral) {
@@ -77,13 +79,14 @@ export function poll(mode, dt, ui) {
   }
   let dir = held[12] || ly < -0.5 ? -1 : held[13] || ly > 0.5 ? 1 : 0
   let horizontal = held[14] || lx < -0.5 ? -1 : held[15] || lx > 0.5 ? 1 : 0
+  const dialog = document.querySelector('.rankSetup[open]')
   const focus = document.activeElement
   const controls = Array.from(
-    document.querySelectorAll('#ui button:not(:disabled):not(.ico),#ui input,#ui select'),
+    dialog ? dialog.querySelectorAll('input, button:enabled') : document.querySelectorAll('#ui button:not(:disabled):not(.ico),#ui input,#ui select'),
   )
   if (!controls.length) return
   if (!controls.includes(focus)) {
-    let primary = document.querySelector('#ui .cta') || controls[0]
+    let primary = dialog ? controls[0] : document.querySelector('#ui .cta') || controls[0]
     primary.focus()
   }
   if (rising[0]) {

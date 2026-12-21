@@ -13,3 +13,8 @@ export const scores = sqliteTable('scores', {
   primaryKey({ columns: [t.mode, t.difficulty, t.owner] }),
   index('standings').on(t.mode, t.difficulty, t.score, t.tie, t.achieved),
 ])
+
+export const profiles = sqliteTable('profiles', {
+  owner: text().primaryKey(),
+  name: text().notNull(),
+})

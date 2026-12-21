@@ -8,6 +8,13 @@
       "when": 1797836767741,
       "tag": "0000_same_ogun",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1797859234783,
+      "tag": "0001_callsigns",
+      "breakpoints": true
     }
   ]
 }

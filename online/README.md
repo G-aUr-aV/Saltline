@@ -12,7 +12,7 @@ The hosted edition serves the game and its leaderboard on one origin. The standa
 
 Identical results share a rank. The board shows ten rows and your own result if it falls outside the top ten. Only completed, positive results are eligible. A Holdout player with points can finish early from the pause menu. Free practice, the tutorial and campaign never submit scores. A difficulty change during combat makes the round ineligible.
 
-Opening the board sets a random, HTTP-only browser cookie for this endpoint. A digest identifies the owner in D1 and supplies a public callsign. The database stores one best result per owner and board, plus the time achieved. Anyone with that browser profile can manage its entries. Clearing the cookie or letting it expire loses that ability. The API checks origin, format and score ranges. A modified game can still claim plausible scores. This implementation is intended for casual play.
+Opening the board sets a random, HTTP-only browser cookie for this endpoint. A digest identifies the owner in D1 and supplies a default callsign. A separate profile table holds an optional public alias. Saving a blank name removes the alias. Auto-save preferences live in browser storage. The database stores one best result per owner and board, plus the time achieved. Anyone with that browser profile can manage its entries. Clearing the cookie or letting it expire loses that ability. The API checks origin, format and score ranges. A modified game can still claim plausible scores. This implementation is intended for casual play.
 
 ## Build with ChatGPT Sites
 
@@ -23,6 +23,7 @@ Opening the board sets a random, HTTP-only browser cookie for this endpoint. A d
 
 ```sh
 node --import ./scripts/sites-env.mjs ./node_modules/wrangler/bin/wrangler.js d1 execute DB --local --config dist/server/wrangler.json --persist-to .wrangler/state --file drizzle/0000_same_ogun.sql
+node --import ./scripts/sites-env.mjs ./node_modules/wrangler/bin/wrangler.js d1 execute DB --local --config dist/server/wrangler.json --persist-to .wrangler/state --file drizzle/0001_callsigns.sql
 npm start -- --port 8647
 ```
 

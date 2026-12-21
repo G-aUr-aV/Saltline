@@ -63,7 +63,9 @@ Progress lives under `saltline.2` in the browser. On first launch, the game copi
 
 ### Optional online leaderboard
 
-The [server-backed build](online/README.md) adds **More modes → Leaderboard**. Play a timed firing range round, Holdout or Crossfire, then choose **Leaderboard → Post score** on the results screen. In Holdout, pause and choose **End run → Finish run** to keep a score before defeat. Posting is optional. Only a generated callsign and the result are displayed. Campaign progress stays on your device. Each difficulty has its own Holdout and Crossfire board. Changing difficulty mid-round makes that run ineligible.
+The [server-backed build](online/README.md) adds **More modes → Leaderboard**. Before your first timed range, Holdout or Crossfire round, choose **Enable auto-save** or **Play privately**. Enter a public callsign or leave it blank for a generated one. Auto-save posts eligible scores when a round ends and keeps your best. Holdout also lets you pause and choose **End run → Finish run**. Changing difficulty during combat makes that run ineligible.
+
+Open **More modes → Leaderboard → Callsign** to change your name on all boards or switch off future automatic submissions. Usernames are display labels and may repeat. Avoid personal details. Private players can still choose to post a single score from the results screen.
 
 Use **Remove my score** in the same browser to withdraw your best from the selected board. Clearing site cookies loses access to that callsign and does not delete the score. Scores are client-reported, with server checks for plausible values. These are casual rankings.
 

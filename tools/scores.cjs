@@ -35,6 +35,11 @@ async function test() {
     [range, 0, 0], [hold, 5000, 1], [hold, 100, 9], [hold, 174, 2]]) {
     await call(a, 'POST', board, { score, detail }, 422)
   }
+  for (const name of ['a', 'a b', '<svg>', 'x'.repeat(15), 7])
+    await call(a, 'PATCH', arena, { name }, 422)
+  await call(a, 'PATCH', arena, { name: 'Echo_7' })
+  assert.equal((await call(a)).name, 'Echo_7')
+  await call(a, 'PATCH', arena, { name: '' })
   const post = (who, score, detail, board = arena) => call(who, 'POST', board, { score, detail })
   assert.equal((await post(a, 5, 3)).changed, true)
   assert.equal((await post(a, 5, 4)).changed, false)

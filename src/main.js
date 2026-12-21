@@ -11,7 +11,7 @@ import { primaries, attachments } from './loadout'
 import { clamp } from './geometry'
 import { ROOKIE, isDifficulty } from './balance'
 import { teaching } from './training'
-import { openBoard } from './rankings'
+import { openBoard, configureRank, autoRank, rankChoice } from './rankings'
 
 const $ = (id) => document.getElementById(id)
 const app = $('app'),
@@ -239,6 +239,7 @@ const events = {
       }
     }
     switchMode(next)
+    if (globalThis.SALTLINE_ONLINE) autoRank(next, s, root)
   },
 }
 function clearInput() {
@@ -436,6 +437,11 @@ function coach() {
   }
 }
 function deploy() {
+  if (globalThis.SALTLINE_ONLINE && !rankChoice() &&
+      (level === 3 || level === ARENA || (level === RANGE && !freeRange))) {
+    configureRank(deploy)
+    return
+  }
   if (!ready) {
     pending = true
     textStatus('Preparing the deck')
@@ -700,6 +706,7 @@ document.addEventListener('fullscreenchange', () => {
   if (n) n.innerHTML = ui.tools(o)
 })
 window.addEventListener('keydown', (e) => {
+  if (globalThis.SALTLINE_ONLINE && document.querySelector('.rankSetup[open]')) return
   if (e.metaKey || e.altKey || e.ctrlKey) return
   controller = false
   if (s) s.controller = false

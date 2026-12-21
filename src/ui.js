@@ -683,7 +683,7 @@ export function overlay(mode, o, s, from, touch, controller) {
       'detail dark qualified',
       label('Holdout &nbsp; / &nbsp; Wave ' + s.wave) +
         heading('End this run?') +
-        paragraph('Finish with ' + s.stats.score + ' points. Your score stays private until you post it.') +
+        paragraph('Finish with ' + s.stats.score + ' points. Your leaderboard settings apply.') +
         '<nav>' + mainbutton('resume', 'Keep playing', 'play') +
         cmd('bank', 'Finish run', 'row', 'check') + '</nav>',
     )
