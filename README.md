@@ -1,16 +1,37 @@
+[![Saltline 2.0 — Mina Rao watches a rescue helicopter approach the burning rig](screenshots/saltline.jpg)](https://play-saltline.gaurav-upreti.chatgpt.site/)
+
+<p align="center">
+  <strong><a href="https://play-saltline.gaurav-upreti.chatgpt.site/">Play Saltline</a></strong> &nbsp; · &nbsp;
+  <a href="release/Saltline.html">Offline copy</a> &nbsp; · &nbsp;
+  <a href="#controls">Controls</a> &nbsp; · &nbsp;
+  <a href="#optional-online-leaderboard">Leaderboard</a> &nbsp; · &nbsp;
+  <a href="#deployment-and-rebuilding">Build and test</a>
+</p>
+
 # Saltline 2.0
 
-[**Play Saltline**](https://play-saltline.gaurav-upreti.chatgpt.site) · [Offline copy](release/Saltline.html) · [Controls](#controls) · [Build and test](#deployment-and-rebuilding)
+**Nineteen people are calling from a rig evacuated last winter. Captain Ward orders you to silence the signal. Then you recognize your sister’s voice.**
 
-**Nineteen people are calling from a rig evacuated last winter. Captain Ward orders you to silence the signal. The voice on the radio knows your name.**
+You’re Mina Rao, a coastal rescuer aboard Rescue Seven. Fight across a burning cargo deck, slip past patrols and take the helm in rough water. Across eight missions, the people you rescue and the evidence you recover shape four possible endings.
 
-Play Mina Rao, a coastal rescuer aboard Rescue Seven. Eight missions take you from the cargo deck to a dark customs pier, a flooded pump hall, open water, the headland, a snowbound radar station, a rescue ferry and a flight deck in a storm. One decision changes the support you get on the ferry. The evidence and people you bring back determine your options in the final transmission.
+<p align="center">
+  <a href="screenshots/dead-air.jpg"><img src="screenshots/dead-air.jpg" width="49%" alt="Dead Air — aiming down a reflex sight between burning shipping containers"></a>
+  <a href="screenshots/cold-storage.jpg"><img src="screenshots/cold-storage.jpg" width="49%" alt="Cold Storage — the radar station above a snowbound coast"></a>
+</p>
 
-![Steering the lifeboat through green lights toward the burning rig in Whitewater](design/whitewater.jpg)
+<p align="center">
+  <a href="screenshots/pressure-hatch.jpg"><img src="screenshots/pressure-hatch.jpg" width="49%" alt="Below the Line — Noor looks through the pressure hatch"></a>
+  <a href="design/whitewater.jpg"><img src="design/whitewater.jpg" width="49%" alt="Whitewater — steering the lifeboat through green lights"></a>
+</p>
+
+<p align="center">
+  <a href="screenshots/air-support.jpg"><img src="screenshots/air-support.jpg" width="49%" alt="Whitewater — covering the lifeboat from the helicopter"></a>
+  <a href="screenshots/crossing-fire.jpg"><img src="screenshots/crossing-fire.jpg" width="49%" alt="Crossing Fire — escorting the battery across the rescue ferry"></a>
+</p>
 
 ## Play
 
-Open the [public game](https://play-saltline.gaurav-upreti.chatgpt.site) in a modern browser.
+Open the [public game](https://play-saltline.gaurav-upreti.chatgpt.site/) in a modern browser. Play with a keyboard and mouse, a controller or touch controls. No account or installation required.
 
 **Offline** — On GitHub, open [Saltline.html](release/Saltline.html) and choose **Download raw file**. Open the saved HTML in your browser. A clone already contains **`release/Saltline.html`**. Offline play needs no installation, network or API key. If you have the previous edition open, reload the page. You can hear the distress call on the title screen.
 
@@ -44,6 +65,11 @@ On a phone, landscape gives a wider view. Drag the left stick to move and push t
 
 ### Field guide
 
+<p align="center">
+  <a href="screenshots/loadout.jpg"><img src="screenshots/loadout.jpg" width="49%" alt="Inspecting the Kestrel M4 and its attachments"></a>
+  <a href="screenshots/training.jpg"><img src="screenshots/training.jpg" width="49%" alt="Aiming at a target in the training yard"></a>
+</p>
+
 - **Loadout** lets you turn and inspect a Kestrel M4 rifle, Marlin 9 submachine gun or Breaker 8 shotgun. Every kit includes an Osprey 12 marksman rifle. Equip a suppressor immediately, a grip at 350 XP or an extended magazine at 1,000 XP. Stealth missions automatically silence your primary.
 - **Dead Air and Below the Line** — Take cover until you heal. Turquoise supply crates refill your health, ammunition and grenades. Answer the pressure hatch with two separate taps.
 - **Silent Running and Cold Storage** — Crouch and avoid the red arcs on the radar. Cutting the lights shortens the patrols’ sight range. You can still finish after an alarm. At the receiver, press Use when the marks line up.
@@ -57,7 +83,7 @@ On a phone, landscape gives a wider view. Drag the left stick to move and push t
 
 **Field records** keeps crew dossiers, ship logs, endings, radio transcripts and a Career page with ranks, nine commendations and statistics. You can listen again to recovered conversations. Challenges and best chapter times appear in Mission select.
 
-### Saves and graphics
+### Campaign saves
 
 Progress lives under `saltline.2` in the browser. On first launch, the game copies a previous `saltline.1` profile if it can see one. After that, opening Classic and playing either edition leaves the other edition’s progress alone. Earlier checkpoint and difficulty IDs remain valid. Continuing an old save resumes its chapter. Mission select lets you visit added chapters that occur earlier in the story. Separate browser profiles, local file paths, previews and published Sites can have separate storage. If storage is blocked, progress lasts for the current tab. The standalone game stays offline. Crossfire opponents are bots in both builds.
 
@@ -68,6 +94,8 @@ The [server-backed build](online/README.md) adds **More modes → Leaderboard**.
 Open **More modes → Leaderboard → Callsign** to change your name on all boards or switch off future automatic submissions. Usernames are display labels and may repeat. Avoid personal details. Private players can still choose to post a single score from the results screen.
 
 Use **Remove my score** in the same browser to withdraw your best from the selected board. Clearing site cookies loses access to that callsign and does not delete the score. Scores are client-reported, with server checks for plausible values. These are casual rankings.
+
+### Graphics
 
 **Settings → Renderer** shows the active path. Auto tries a suitable WebGPU or WebGL 2 adapter and can switch to software if acceleration is unavailable or persistently slow. The software rasterizer uses WebAssembly, with an equivalent JavaScript build when Wasm is blocked. Adaptive quality adjusts internal resolution while keeping the HUD sharp. Try Performance on a slow device. Changing renderer or quality may briefly show a mission card while shaders and geometry are prepared. Camera motion and rain can be reduced. The initial preference follows the device’s reduced-motion setting.
 

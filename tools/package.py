@@ -55,6 +55,15 @@ def package_source():
             "design/operations.html",
             "design/operations.jpg",
             "design/whitewater.jpg",
+            "screenshots/air-support.jpg",
+            "screenshots/cold-storage.jpg",
+            "screenshots/crossing-fire.jpg",
+            "screenshots/dead-air.jpg",
+            "screenshots/loadout.jpg",
+            "screenshots/pressure-hatch.jpg",
+            "screenshots/saltline.jpg",
+            "screenshots/training.jpg",
+
         )
     ]
     for folder, suffixes in {
