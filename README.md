@@ -1,6 +1,6 @@
 # Saltline 2.0
 
-[**Play Saltline**](https://saltline.gaurav-upret-8632.chatgpt.site) · [Offline copy](release/Saltline.html) · [Controls](#controls) · [Build and test](#deployment-and-rebuilding)
+[**Play Saltline**](https://play-saltline.gaurav-upreti.chatgpt.site) · [Offline copy](release/Saltline.html) · [Controls](#controls) · [Build and test](#deployment-and-rebuilding)
 
 **Nineteen people are calling from a rig evacuated last winter. Captain Ward orders you to silence the signal. The voice on the radio knows your name.**
 
@@ -10,7 +10,7 @@ Play Mina Rao, a coastal rescuer aboard Rescue Seven. Eight missions take you fr
 
 ## Play
 
-Open the [public game](https://saltline.gaurav-upret-8632.chatgpt.site) in a modern browser.
+Open the [public game](https://play-saltline.gaurav-upreti.chatgpt.site) in a modern browser.
 
 **Offline** — On GitHub, open [Saltline.html](release/Saltline.html) and choose **Download raw file**. Open the saved HTML in your browser. A clone already contains **`release/Saltline.html`**. Offline play needs no installation, network or API key. If you have the previous edition open, reload the page. You can hear the distress call on the title screen.
 
@@ -59,7 +59,13 @@ On a phone, landscape gives a wider view. Drag the left stick to move and push t
 
 ### Saves and graphics
 
-Progress lives under `saltline.2` in the browser. On first launch, the game copies a previous `saltline.1` profile if it can see one. After that, opening Classic and playing either edition leaves the other edition’s progress alone. Earlier checkpoint and difficulty IDs remain valid. Continuing an old save resumes its chapter. Mission select lets you visit added chapters that occur earlier in the story. Separate browser profiles, local file paths, previews and published Sites can have separate storage. If storage is blocked, progress lasts for the current tab. There are no accounts, remote game services, online opponents, ads or analytics.
+Progress lives under `saltline.2` in the browser. On first launch, the game copies a previous `saltline.1` profile if it can see one. After that, opening Classic and playing either edition leaves the other edition’s progress alone. Earlier checkpoint and difficulty IDs remain valid. Continuing an old save resumes its chapter. Mission select lets you visit added chapters that occur earlier in the story. Separate browser profiles, local file paths, previews and published Sites can have separate storage. If storage is blocked, progress lasts for the current tab. The standalone game stays offline. Crossfire opponents are bots in both builds.
+
+### Optional online leaderboard
+
+The [server-backed build](online/README.md) adds **More modes → Leaderboard**. Play a timed firing range round, Holdout or Crossfire, then choose **Leaderboard → Post score** on the results screen. In Holdout, pause and choose **End run → Finish run** to keep a score before defeat. Posting is optional. Only a generated callsign and the result are displayed. Campaign progress stays on your device. Each difficulty has its own Holdout and Crossfire board. Changing difficulty mid-round makes that run ineligible.
+
+Use **Remove my score** in the same browser to withdraw your best from the selected board. Clearing site cookies loses access to that callsign and does not delete the score. Scores are client-reported, with server checks for plausible values. These are casual rankings.
 
 **Settings → Renderer** shows the active path. Auto tries a suitable WebGPU or WebGL 2 adapter and can switch to software if acceleration is unavailable or persistently slow. The software rasterizer uses WebAssembly, with an equivalent JavaScript build when Wasm is blocked. Adaptive quality adjusts internal resolution while keeping the HUD sharp. Try Performance on a slow device. Changing renderer or quality may briefly show a mission card while shaders and geometry are prepared. Camera motion and rain can be reduced. The initial preference follows the device’s reduced-motion setting.
 

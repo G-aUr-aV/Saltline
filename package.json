@@ -5,11 +5,13 @@
   "description": "Single-file first-person coastal rescue campaign",
   "scripts": {
     "build": "node tools/build.cjs",
+    "build:online": "node tools/build.cjs --online",
     "package": "npm run build && npm test && python3 tools/package.py",
     "renderer": "sh tools/compile.sh",
     "test": "node tools/assets.cjs && node tools/simulate.cjs",
     "test:browser": "node tools/check.cjs && node tools/chapters.cjs && node tools/recovery.cjs && node tools/embed.cjs && node tools/hatch.cjs && node tools/locker.cjs && node tools/training.cjs && node tools/debrief.cjs",
     "test:saves": "node tools/persistence.cjs",
+    "test:leaderboard": "node tools/scores.cjs && node tools/leaderboard.cjs",
     "test:modes": "node tools/modes.cjs",
     "test:distribution": "node tools/distribution.cjs",
     "test:graphics": "node tools/graphics.cjs",

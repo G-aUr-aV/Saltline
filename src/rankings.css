@@ -1,0 +1,181 @@
+.rankHeader, .rankStatus, .rankTools, .rankTiers, .rankTabs {
+  display: flex;
+  align-items: center;
+}
+.rankHeader {
+  justify-content: space-between;
+  gap: 1rem;
+}
+.rankHeader h2 {
+  font-size: clamp(2rem, min(7.5vw, 11vh), 5.5rem);
+  margin: 0;
+}
+.sub.rankLink {
+  color: #a2e7e2;
+  font-size: 1rem;
+  letter-spacing: .055em;
+  border-bottom: 1px solid #8ed9d577;
+  min-height: 42px;
+}
+.rankLink:hover, .rankTools button:hover {
+  color: var(--orange);
+}
+.rankings.detail {
+  justify-content: flex-start;
+  padding-top: max(12px, var(--vert));
+}
+.rankings.detail .back {
+  position: static;
+  margin-bottom: .75rem;
+}
+.rankings:after {
+  background: linear-gradient(90deg,#030f16fa 0%,#051822e8 48%,#08172077);
+}
+.standings {
+  width: min(100%, 43rem);
+}
+.standings h2 {
+  font-size: clamp(2.25rem, min(11vw,8vh),5.5rem);
+  margin: .45rem 0 1.2rem;
+}
+.standings button {
+  font-size: 1.08rem;
+  min-height: 44px;
+  justify-content: center;
+}
+.standings button:focus-visible {
+  outline-offset: -3px;
+}
+.rankTabs, .rankTiers {
+  background: #0f2835dc;
+}
+.rankTabs button, .rankTiers button {
+  flex: 1;
+  border-bottom: 2px solid #5067707a;
+}
+.rankTabs button[aria-pressed=true], .rankStatus button {
+  color: var(--ink);
+  background: var(--orange);
+  border-color: var(--orange);
+}
+.rankTiers {
+  background: #071820bc;
+}
+.rankTiers button {
+  color: var(--muted);
+  font-size: 1rem;
+}
+.rankTiers button[aria-pressed=true] {
+  color: #a2e7e2;
+  border-color: currentColor;
+}
+.rankTabs button:hover, .rankTiers button:hover, .rankStatus button:hover {
+  color: var(--ink);
+  background: var(--white);
+}
+.rankRules, .rankStatus, .rankTools {
+  font: 1rem/1.4 Barlow;
+}
+.rankRules {
+  margin: 1rem 0;
+  color: var(--muted);
+}
+.rankStatus {
+  flex-wrap: wrap;
+  gap: .55rem;
+  background: #163945aa;
+  border-left: 3px solid #a2e7e2;
+  padding: .8rem 1rem;
+  justify-content: space-between;
+}
+.rankStatus button {
+  padding: 0 1.3em;
+}
+.standings table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #04131c99;
+  font: 1rem Mono;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.standings :is(td,th) {
+  padding: .86rem .8rem;
+  border-bottom: 1px solid #c4eef01e;
+}
+.standings th {
+  text-transform: uppercase;
+  color: var(--muted);
+  letter-spacing: .08em;
+  font: 1rem Cond;
+}
+.standings :is(td,th):nth-child(-n+2) {
+  text-align: left;
+}
+.standings td:first-child, .standings th:first-child {
+  width: 13%;
+}
+.standings tr:first-child td:not([colspan]):first-child {
+  color: #ff9b61;
+}
+.standings td[colspan] {
+  padding-block: 2rem;
+  text-align: center;
+  font: 1.06rem Barlow;
+}
+.standings .self {
+  color: #adfff1;
+  background: #40c8b422;
+}
+.rankTools {
+  gap: 1.55rem;
+  margin-top: .55rem;
+  flex-wrap: wrap;
+}
+.rankTools button {
+  color: var(--muted);
+  font-size: 1rem;
+}
+@media (max-width: 550px) {
+  .rankHeader {
+    flex-wrap: wrap;
+    gap: .3rem;
+  }
+  .rankHeader .rankLink {
+    font-size: .93rem;
+  }
+  .standings :is(td,th) {
+    padding: .8rem .35rem;
+    letter-spacing: 0;
+    font-size: clamp(.72rem, 3.25vw, .9rem);
+  }
+  .standings button {
+    font-size: .94rem;
+    letter-spacing: .035em;
+  }
+  .rankStatus button {
+    width: 100%;
+  }
+  .rankTools {
+    gap: .7rem;
+  }
+}
+@media (max-height: 520px) {
+  .rankings.detail .back {
+    position: absolute;
+    right: var(--margin);
+    left: auto;
+  }
+  .standings h2 {
+    margin: .2rem 0 .7rem;
+  }
+  .rankRules {
+    margin: .6rem 0;
+  }
+  .rankStatus {
+    padding-block: .4rem;
+  }
+  .standings :is(td,th) {
+    padding-block: .5rem;
+  }
+}

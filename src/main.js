@@ -11,6 +11,7 @@ import { primaries, attachments } from './loadout'
 import { clamp } from './geometry'
 import { ROOKIE, isDifficulty } from './balance'
 import { teaching } from './training'
+import { openBoard } from './rankings'
 
 const $ = (id) => document.getElementById(id)
 const app = $('app'),
@@ -199,6 +200,7 @@ function transmit(...keys) {
     save()
   }
 }
+let rankParent, rankAction
 const events = {
   radio: transmit,
   sound: audio.sound,
@@ -276,7 +278,7 @@ function switchMode(next, focus = '') {
   root.dataset.mode = next
   document.body.classList.toggle('inGame', next === 'play')
   document.body.classList.toggle('playingTouch', next === 'play' && touch)
-  live.hidden = ['pause', 'settings', 'controls', 'records', 'new'].includes(next)
+  live.hidden = ['pause', 'settings', 'controls', 'records', 'new', 'rankings', 'endRun'].includes(next)
   if (next === 'play') {
     s.controller = controller
     s.touch = touch
@@ -296,6 +298,10 @@ function switchMode(next, focus = '') {
       root.innerHTML = '<div class="preparing" role="status">Preparing the practice deck…</div>'
     else if (next === 'select') root.innerHTML = ui.selection(data.career, picked, !!data.save)
     else if (next === 'modes') root.innerHTML = ui.modes(data)
+    else if (globalThis.SALTLINE_ONLINE && next === 'rankings') {
+      root.innerHTML = ui.rankings()
+      rankAction = openBoard(root.querySelector('.standings'), rankParent, s, o)
+    }
     else if (next === 'brief')
       root.innerHTML = ui.brief(level, o, plan, level === RANGE ? data.career.range : data.best, touch)
     else if (next === 'kit') {
@@ -376,6 +382,7 @@ function setDifficulty(id) {
   if (!hold && record() && (plan === record() || (s && !s.training && s.level === record().level)))
     record().difficulty = id
   if (s && !s.training) {
+    if (globalThis.SALTLINE_ONLINE && mode === 'pause' && s.opt.difficulty !== id) s.changedTier = true
     s.opt.difficulty = id
     s.guide = null
     s.orient = null
@@ -460,6 +467,11 @@ function deploy() {
   switchMode('play')
 }
 function back() {
+  if (globalThis.SALTLINE_ONLINE && mode === 'rankings') {
+    rankAction = null
+    return switchMode(rankParent, 'rankings')
+  }
+  if (globalThis.SALTLINE_ONLINE && mode === 'endRun') return switchMode('pause', 'endRun')
   if (mode === 'modes') return switchMode('home', 'modes')
   if (mode === 'trained' || mode === 'preparing') {
     pending = false
@@ -482,6 +494,19 @@ function command(a) {
   if (!a) return
   audio.unlock()
   if (a !== 'sound') audio.sound('click')
+  if (globalThis.SALTLINE_ONLINE && mode === 'rankings') return a === 'back' ? back() : rankAction(a)
+  if (globalThis.SALTLINE_ONLINE && a === 'rankings') {
+    rankParent = mode
+    return switchMode('rankings')
+  }
+  if (globalThis.SALTLINE_ONLINE && a === 'endRun' && mode === 'pause' && s.arcade && !s.match)
+    return switchMode('endRun')
+  if (globalThis.SALTLINE_ONLINE && a === 'bank' && mode === 'endRun' && !s.done) {
+    s.banked = true
+    s.done = true
+    audio.freezeRadio(false)
+    return events.state('dead')
+  }
   if (a === 'sound') {
     o.mute = !o.mute
     apply()

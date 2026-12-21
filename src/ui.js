@@ -8,6 +8,7 @@ import { board } from './matches'
 import { rank, awards, summary, challenge } from './career'
 import { primaries, attachments, configureKit } from './loadout'
 const symbols = {
+  trophy: '<path d="M6 3h12v5a6 6 0 0 1-12 0V3zM6 5H2v2q0 5 5 5m11-7h4v2q0 5-5 5m-5 2v6m-5 1h10"/>',
   training:
     '<path d="M2 17h20M5 20h14M12 2v3M4 5l2 2m14-2-2 2"/><path d="M5 17a7 7 0 1 1 14 0M9 17a3 3 0 1 1 6 0"/>',
   shield: '<path d="M12 2 3.5 5v6c0 6 5 9.5 8.5 11 3.5-1.5 8.5-5 8.5-11V5zM8 12l3 3 5-6"/>',
@@ -677,6 +678,15 @@ export function overlay(mode, o, s, from, touch, controller) {
             cmd('home', 'Main menu', 'sub', 'home'),
         ),
     )
+  if (globalThis.SALTLINE_ONLINE && mode === 'endRun')
+    return frame(
+      'detail dark qualified',
+      label('Holdout &nbsp; / &nbsp; Wave ' + s.wave) +
+        heading('End this run?') +
+        paragraph('Finish with ' + s.stats.score + ' points. Your score stays private until you post it.') +
+        '<nav>' + mainbutton('resume', 'Keep playing', 'play') +
+        cmd('bank', 'Finish run', 'row', 'check') + '</nav>',
+    )
   if (mode === 'pause') {
     const training = s.training
     return frame(
@@ -712,6 +722,9 @@ export function overlay(mode, o, s, from, touch, controller) {
           : difficulties(s.opt.difficulty, s.match ? ARENA : s.arcade ? 3 : s.level, true)) +
         '<nav>' +
         mainbutton('resume', 'Resume') +
+        (globalThis.SALTLINE_ONLINE && s.arcade && !s.match && s.stats.score > 0
+          ? cmd('endRun', 'End run', 'row', 'trophy')
+          : '') +
         (training
           ? cmd('rookie', 'Skip to campaign', 'row', 'campaign')
           : s.range
@@ -745,10 +758,10 @@ export function overlay(mode, o, s, from, touch, controller) {
           ' &nbsp; / &nbsp; ' +
           tiers[s.opt.difficulty].name,
       ) +
-        heading(s.arcade ? 'Deck overrun' : 'Signal lost') +
+        heading(s.banked ? 'Run complete' : s.arcade ? 'Deck overrun' : 'Signal lost') +
         stats(s.stats) +
         reward(s) +
-        (s.opt.difficulty !== ROOKIE
+        (s.opt.difficulty !== ROOKIE && !s.banked
           ? paragraph(
               s.arcade
                 ? 'Rookie starts with one guard and slower attacks.'
@@ -996,6 +1009,7 @@ function reward(s) {
     '<div class="earned"><span>+' +
     r.xp +
     ' XP</span>' +
+    (globalThis.SALTLINE_ONLINE && (s.arcade || s.match || (s.range && !s.range.free)) ? rankLink() : '') +
     [r.promotion, challengeTitle, ...r.won]
       .filter(Boolean)
       .map((t) => '<em>' + icon('check') + t + '</em>')
@@ -1100,6 +1114,10 @@ export function missionPage(id, c) {
     '<small class="protect">Mission select keeps your campaign checkpoint.</small>'
   )
 }
+const rankLink = () => cmd('rankings', 'Leaderboard', 'sub rankLink', 'trophy')
+export function rankings() {
+  return frame('detail rankings', back() + '<div class="standings"></div>')
+}
 export function modes(data) {
   const c = data.career,
     b = rank(c)
@@ -1107,8 +1125,9 @@ export function modes(data) {
     'detail modes',
     back() +
       '<div class="modeList">' +
-      label('Offline play') +
-      heading('More modes') +
+      (globalThis.SALTLINE_ONLINE
+        ? '<div class="rankHeader">' + heading('More modes') + rankLink() + '</div>'
+        : label('Offline play') + heading('More modes')) +
       '<div class="choices">' +
       cmd(
         'arena',

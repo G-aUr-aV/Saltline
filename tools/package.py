@@ -69,6 +69,10 @@ def package_source():
             for p in (ROOT / folder).iterdir()
             if not p.name.startswith(".") and p.suffix in suffixes
         )
+    files.extend(
+        p for p in (ROOT / "online").rglob("*")
+        if p.is_file() and p.suffix in {".cjs", ".mjs", ".ts", ".sql", ".md", ".json"}
+    )
     archive("Source", files)
 
 
