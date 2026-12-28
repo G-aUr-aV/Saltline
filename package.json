@@ -20,7 +20,7 @@
     "test:campaign": "node tools/playtest.cjs"
   },
   "devDependencies": {
-    "binaryen": "132.0.0",
+    "binaryen": "134.0.0",
     "esbuild": "0.28.2",
     "playwright-core": "1.66.1",
     "three": "0.187.0"
